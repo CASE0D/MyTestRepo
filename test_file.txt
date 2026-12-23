@@ -1,0 +1,44 @@
+root@wssaf1:/# cat /proc/iomem 
+00000000-01ffffff : reserved
+02000000-7fffffff : System RAM
+  06010000-078dffff : Kernel code
+  078e0000-0813ffff : reserved
+  08140000-0856ffff : Kernel data
+  75200000-7b1fffff : reserved
+  7b3b8000-7b3bdfff : reserved
+  7b3c0000-7eaf1fff : reserved
+ff800000-ff801fff : ff800000.ethernet ethernet@ff800000
+ff808000-ff808fff : ff808000.mmc mmc@ff808000
+ff8d2000-ff8d20ff : ff8d2000.spi spi@ff8d2000
+ff900000-ff9fffff : ff8d2000.spi spi@ff8d2000
+ffc02000-ffc020ff : serial
+ffc02100-ffc021ff : serial
+ffc02800-ffc028ff : ffc02800.i2c i2c@ffc02800
+ffc02900-ffc029ff : ffc02900.i2c i2c@ffc02900
+ffc03300-ffc033ff : ffc03300.gpio gpio@ffc03300
+ffd00200-ffd002ff : ffd00200.watchdog watchdog@ffd00200
+ffd10000-ffd10fff : ffd10000.clock-controller clock-controller@ffd10000
+ffd11000-ffd110ff : ffd11000.rstmgr rstmgr@ffd11000
+ffd13000-ffd1309f : pinctrl-single
+ffd13100-ffd1311f : pinctrl-single
+ffda0000-ffda0fff : dma-controller@ffda0000
+  ffda0000-ffda0fff : ffda0000.dma-controller dma-controller@ffda0000
+ffe00000-ffe3ffff : ffe00000.sram sram@ffe00000
+280000000-2ffffffff : System RAM
+  2fb000000-2ff5fffff : reserved
+  2ff6c5000-2ff784fff : reserved
+  2ff785000-2ff785fff : reserved
+  2ff786000-2ff7e1fff : reserved
+  2ff7e3000-2ff7e6fff : reserved
+  2ff7e7000-2ff7fafff : reserved
+  2ff7fb000-2ffffffff : reserved
+root@wssaf1:/# ls /proc/device-tree/reserved-memory/
+'#address-cells'  '#size-cells'   name	 ranges   svcbuffer@0
+root@wssaf1:/# dmesg | grep -iE 'reserved mem|cma'
+[    0.000000] Reserved memory: created DMA memory pool at 0x0000000000000000, size 32 MiB
+[    0.000000] OF: reserved mem: initialized node svcbuffer@0, compatible id shared-dma-pool
+[    0.000000] OF: reserved mem: 0x0000000000000000..0x0000000001ffffff (32768 KiB) nomap non-reusable svcbuffer@0
+[    0.000000] cma: Reserved 32 MiB at 0x0000000079200000 on node -1
+[    0.157277] Memory: 3883684K/4194304K available (15616K kernel code, 3644K rwdata, 9744K rodata, 8576K init, 566K bss, 274248K reserved, 32768K cma-reserved)
+root@wssaf1:/# cat /proc/cmdline
+earlycon panic=-1 uio_pdrv_genirq.of_id=generic-uio console=ttyS0,115200n8
